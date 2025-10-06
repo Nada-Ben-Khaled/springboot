@@ -2,6 +2,8 @@ package tn.esprit.tpfoyer.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -25,24 +27,9 @@ public class Chambre {
     @Enumerated(EnumType.STRING)
     private TypeChambre typeC;
 
-    // ✅ Ajout du champ 'bloc' pour établir la relation ManyToOne
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_bloc") // Colonne de jointure dans la table Chambre
-    @ToString.Exclude
-    private Bloc bloc;
+    @ManyToOne
+    Bloc bloc;
 
-    // Association OneToMany avec Reservation (Optionnel, mais souvent utile)
-    @OneToMany(mappedBy = "chambre", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @ToString.Exclude
-    private Set<Reservation> reservations;
-
-    public Chambre(Long numeroChambre, TypeChambre typec) {
-        this.numeroChambre = numeroChambre;
-        this.typeC = typec;
-    }
-
-    @Override
-    public String toString() {
-        return numeroChambre + ", " + typeC;
-    }
+    @OneToMany
+    List<Reservation> reservations;
 }

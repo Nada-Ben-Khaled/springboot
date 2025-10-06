@@ -3,6 +3,7 @@ package tn.esprit.tpfoyer.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Getter
@@ -19,14 +20,9 @@ public class Reservation {
     private boolean estValide;
 
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_etudiant")
-    @ToString.Exclude
-    private Etudiant etudiant;
+    @ManyToMany
+    List<Etudiant> etudiants;
 
-    // Association ManyToOne avec Chambre
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_chambre")
-    @ToString.Exclude
-    private Chambre chambre;
+
+
 }

@@ -2,6 +2,8 @@ package tn.esprit.tpfoyer.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -19,12 +21,9 @@ public class Foyer {
     private String nomFoyer;
     private Long capaciteFoyer;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_universite")
-    @ToString.Exclude
-    private Universite universite;
+    @OneToOne(mappedBy = "foyer")
+    Universite universite;
 
-    @OneToMany(mappedBy = "foyer", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @ToString.Exclude
-    private Set<Bloc> blocs;
+    @OneToMany(mappedBy = "foyer")
+    List<Bloc> blocs;
 }
